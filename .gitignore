@@ -1,0 +1,29 @@
+# Local environments and caches
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+*.pem
+*.key
+
+# Exam data, reports and runtime state
+.worker
+*.sqlite*
+*.db
+*.db-*
+*.log
+submissions/
+results/
+reports/
+backups/
+*.csv
+*.npz
+!/instructor/data/instructor_data.npz
+!/student_kit/starter.npz
+*.zip
+!/student_kit.zip

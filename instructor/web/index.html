@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect-4 · Data for AI</title><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/home.js"></script></head>
+<body>
+<header><nav><a class="brand" href="/"><img src="/assets/mark.svg" width="34" alt="">Data for AI</a><span class="live" id="live" role="status">•••</span>
+<span class="grow"></span><button id="lang" class="subtle">EN</button>
+<a class="outline" href="/play"><svg viewBox="0 0 24 24"><path d="M9 7h6c4-3 6 1 7 10q-1 5-6-1H8q-5 6-6 1C3 8 5 4 9 7ZM6 11h4m-2-2v4m8-3h.2m2 2h.2"/></svg><span data-en="Play arena">Арена</span></a></nav></header>
+<main><section class="hero">
+<div class="intro"><div class="over" data-en="Dataset challenge">Соревнование по данным</div>
+<h1>Connect-4</h1>
+<p data-en="Beat the instructor’s scores with better data. Every dataset trains the same model and faces the same opponents.">Подберите сильные ходы для игровых позиций. Мы обучим модель на ваших данных и проверим её в той же серии игр, что и модели преподавателя.</p>
+<div class="buttons"><a class="primary" href="/download/student_kit.zip" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-en="Get starter kit">Скачать пример</span></a>
+<button class="subtle" id="guide"><span data-en="File format">Формат файла</span> <span aria-hidden="true">↗</span></button></div></div>
+<div id="graphic" aria-hidden="true"><div id="board"></div></div></section>
+<section class="records" aria-labelledby="recordLabel">
+<h2 id="recordLabel" data-en="Instructor challenges">Челленджи преподавателя</h2>
+<div class="duel">
+<article class="record pro">
+<div class="stamp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h16v6c0 7-3.8 11-8 11s-8-4-8-11zM8 8H3c0 6 2 9 6.5 9M24 8h5c0 6-2 9-6.5 9M16 22v5m-6 1h12"/><path d="m16 9 1.25 2.4 2.65.43-1.92 1.88.46 2.67L16 15.12l-2.44 1.26.46-2.67-1.92-1.88 2.65-.43Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="which"><h3 data-en="Main">Основной</h3><span data-en="50–4,000 examples">50–4 000 примеров</span></div>
+<div class="recordScore"><del id="previous">61,4%</del><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><strong id="target">82,2%</strong></div>
+</article>
+<article class="record nano">
+<div class="stamp"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4"/><path d="M11 2v4m5-4v4m5-4v4M11 26v4m5-4v4m5-4v4M2 11h4m-4 5h4m-4 5h4m20-10h4m-4 5h4m-4 5h4"/><g fill="currentColor" stroke="none"><circle cx="13" cy="13" r="2"/><circle cx="19" cy="13" r="2"/><circle cx="13" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></g></svg></div>
+<div class="which"><h3>Nano</h3><span data-en="50–499 examples">50–499 примеров</span></div>
+<div class="recordScore"><strong id="nanoTarget">75,3%</strong></div>
+</article>
+</div></section>
+<div class="columns"><div>
+<section class="panel rank"><div class="row"><h2 data-en="Leaderboard">Рейтинг</h2>
+<span class="muted" data-en="Best score per team">Лучший результат команды</span></div>
+<div id="empty" class="empty" hidden><div class="podium" aria-hidden="true"><i>2</i><i>1</i><i>3</i></div><b id="emptyTitle"></b><p id="emptyText"></p></div>
+<table id="results" hidden><thead><tr><th>#</th><th data-en="Team">Команда</th><th class="extra" data-en="Examples">Примеры</th><th class="extra" data-en="Attempts">Попытки</th><th data-en="Score">Результат</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="honors" hidden><span class="medal">✓</span><span data-en="Beat the original instructor score">Побили первый рекорд преподавателя</span></div>
+</section>
+<section class="panel queue"><div class="row queueBar"><div class="queueTitle"><h2 data-en="Evaluation queue">Очередь проверки</h2><span id="count" class="muted"></span></div><button id="myOpen" class="outline" aria-haspopup="dialog" aria-controls="mine"><span data-en="My submissions">Мои отправки</span></button></div><div id="jobs"></div></section>
+</div>
+<section class="panel upload" id="upload"><h2 data-en="Submit a dataset">Отправить датасет</h2>
+<p class="rules" data-en="Unlimited attempts. Your best score counts. Files with 50–499 examples get a Nano badge automatically.">Попытки не ограничены. В зачёт идёт лучший результат. Файлы из 50–499 примеров автоматически получают отметку Nano.</p>
+<form id="submit" method="post" enctype="multipart/form-data">
+<label for="name" data-en="Team or student">Команда или имя</label>
+<input id="name" name="team" required maxlength="40" autocomplete="username" placeholder="Team Alpha">
+<label for="code" data-en="Team passphrase">Пароль команды</label>
+<input id="code" name="code" type="password" required minlength="6" maxlength="100" autocomplete="current-password" placeholder="••••••••" aria-describedby="help">
+<small id="help" data-en="Choose at least 6 characters on your first upload. Save this passphrase for every attempt.">Придумайте пароль от 6 символов при первой отправке. Сохраните его для следующих попыток.</small>
+<label class="zone" id="zone"><input id="files" type="file" name="file" accept=".npz" multiple required><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><b id="filenames" data-en="Choose or drop .npz files">Выберите или перетащите .npz</b><small data-en="One file per attempt · 512 KB each">Один файл — одна попытка · до 512 КБ</small></label>
+<details><summary data-en="Add a private note">Добавить заметку для преподавателя</summary><input name="note" maxlength="120" aria-label="Note" placeholder="v2 …"></details>
+<button class="primary" id="send" type="submit"><span data-en="Submit for evaluation">Отправить на проверку</span> →</button>
+<div id="notice" role="status"></div></form></section></div></main>
+<dialog id="spec"><div class="row"><h2 data-en="Dataset format">Формат датасета</h2><button id="close" aria-label="Close">✕</button></div>
+<p data-en="Submit a .npz with exactly two NumPy arrays and 50–4,000 examples. Each row is a position before the move and the column to play.">Файл .npz с двумя массивами NumPy и 50–4 000 примеров. Каждая пара — позиция до хода и выбранный столбец.</p>
+<code>boards · int8 · (N, 6, 7)</code><p data-en="Row 0 is the top. +1 is the player to move, −1 the opponent, 0 an empty cell. Respect gravity and turn order. Exclude finished games.">Строка 0 сверху. +1 — игрок, который ходит, −1 — соперник, 0 — пустая клетка. Соблюдайте гравитацию и очерёдность ходов. Исключите завершённые игры.</p>
+<code>actions · int8 / int64 · (N,)</code><p data-en="Use a legal column, from 0 on the left to 6 on the right. Include at least 10 positions with two or more available columns.">Выберите доступный столбец от 0 слева до 6 справа. Минимум в 10 позициях должен быть выбор из двух или более столбцов.</p>
+<p data-en="Tools and LLMs are allowed for data preparation. One dataset is enough. You have unlimited attempts. Your best score sets your rank. Your best Nano result also appears in the same table. The limit is 499 rows, including duplicates.">Для подготовки данных разрешены любые инструменты и LLM. Достаточно одного датасета. Число попыток не ограничено. Место команды определяет её лучший результат. В той же таблице виден лучший результат Nano. Лимит Nano — 499 строк с учётом повторов.</p></dialog><dialog id="mine" aria-labelledby="myHeading">
+<div class="row historyHeader">
+  <div><h2 id="myHeading" tabindex="-1" data-en="My submissions">Мои отправки</h2>
+  <div class="teamLabel"><span class="teamLock"></span><span id="privacy"></span></div></div>
+  <button id="dismiss" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</div>
+<form id="authBlock" method="post" action="/api/my-submissions" autocomplete="off">
+  <label for="historyTeam" data-en="Team or student">Команда или имя</label>
+  <input id="historyTeam" name="team" maxlength="40" required autocomplete="off">
+  <label for="historyCode" data-en="Team passphrase">Пароль команды</label>
+  <input id="historyCode" name="code" type="password" minlength="6" maxlength="100" required autocomplete="off">
+  <button class="primary" id="login" type="submit" data-en="View submissions">Показать отправки</button>
+  <small id="historyError" class="error" role="alert"></small>
+</form>
+<section id="teamHistory" hidden>
+  <div id="winner" class="winner" hidden></div>
+  <div class="row other"><h3 id="otherTitle"></h3>
+  <button id="sort"></button></div>
+  <div id="older"></div>
+  <div id="compareBox">
+    <div class="compareCopy">
+    <b data-en="Looking for an older file?">Ищете старый файл?</b>
+    <small data-en="The server checks your .npz against your team’s submissions without saving it or creating a new attempt.">Сервер сравнит ваш .npz с отправками команды без сохранения файла и новой попытки.</small></div>
+    <button id="matchFile" class="outline"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><span data-en="Match .npz">Сверить .npz</span></button>
+  </div>
+  <div id="matched" role="status" hidden></div>
+  <input type="file" id="historyFile" accept=".npz" hidden>
+</section>
+</dialog>
+</body></html>
